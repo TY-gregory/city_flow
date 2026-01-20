@@ -1,4 +1,5 @@
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   AreaChart,
   Area,
@@ -7,24 +8,47 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { tickTraffic } from "../redux/traffiicChartSlice";
 
-export default function TraffiChart() {
+export default function TrafficChart() {
+  // Dispatch per inviare azioni a Redux
+  const dispatch = useDispatch();
+
+  // Legge i dati di traffico dallo stato globale
   const data = useSelector((state) => state.traffic.data);
-  console.log("TRAFFIC DATA", data);
-  // Valori inventati per funzionare subito
+
+  /**
+   * useEffect
+   * Simula un aggiornamento real-time dei dati
+   * Dispatcha tickTraffic ogni 2 secondi
+   */
+  useEffect(() => {
+    console.log("INTERVAL STARTED");
+
+    const interval = setInterval(() => {
+      console.log("DISPATCH tickTraffic");
+      dispatch(tickTraffic());
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [dispatch]);
+
+  // Configurazione del grafico
   const title = "Traffic Flow";
   const dataKey = "traffic";
-  const color = "cyan"; // blue
+  const color = "cyan";
   const unit = "vehicles";
 
   return (
-    <div className="rounded-2xl p-6 border border-gray-300 ">
+    <div className="h-[405px] rounded-2xl p-6 border border-gray-300">
       {/* Header */}
-      <div className="flex items-center justify-between mb-13">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="text-lg font-semibold ">{title}</h3>
+          <h3 className="text-lg font-semibold">{title}</h3>
           <p className="text-sm text-gray-500">Latest real-time data</p>
         </div>
+
+        {/* Indicatore LIVE */}
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
           <span className="text-xs text-gray-500">LIVE</span>
@@ -35,6 +59,7 @@ export default function TraffiChart() {
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
+            {/* Gradiente area */}
             <defs>
               <linearGradient
                 id={`gradient-${dataKey}`}
@@ -48,28 +73,34 @@ export default function TraffiChart() {
               </linearGradient>
             </defs>
 
+            {/* Asse X */}
             <XAxis
               dataKey="time"
               axisLine={false}
               tickLine={false}
               tick={{ fill: "#555", fontSize: 11 }}
             />
+
+            {/* Asse Y */}
             <YAxis
               axisLine={false}
               tickLine={false}
               tick={{ fill: "#555", fontSize: 11 }}
               width={40}
             />
+
+            {/* Tooltip */}
             <Tooltip
               contentStyle={{
                 backgroundColor: "#222",
                 border: "1px solid #333",
                 borderRadius: "12px",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
               }}
               labelStyle={{ color: "#fff" }}
               formatter={(value) => [`${value} ${unit}`, title]}
             />
+
+            {/* Area del grafico */}
             <Area
               type="monotone"
               dataKey={dataKey}

@@ -16,8 +16,8 @@ export default function StatsCard({
     trend > 0
       ? "text-green-700 dark:text-green-300 bg-green-500/20 dark:bg-green-400/15 border-green-500/20 dark:border-green-400/20"
       : trend < 0
-      ? "text-red-700 dark:text-red-300 bg-red-500/20 dark:bg-red-400/15 border-red-500/20 dark:border-red-400/20"
-      : "text-gray-700 dark:text-gray-300 bg-gray-500/10 dark:bg-gray-400/10 border-gray-500/20 dark:border-gray-400/20";
+        ? "text-red-700 dark:text-red-300 bg-red-500/20 dark:bg-red-400/15 border-red-500/20 dark:border-red-400/20"
+        : "text-gray-700 dark:text-gray-300 bg-gray-500/10 dark:bg-gray-400/10 border-gray-500/20 dark:border-gray-400/20";
 
   return (
     <div

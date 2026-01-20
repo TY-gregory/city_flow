@@ -5,7 +5,7 @@ import { tick } from "./redux/eventSlice";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { lightTheme, darkTheme } from "./theme/theme";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import NavBar from "./components/NavBar";
+
 import Dash_Board from "./pages/Dash_Board";
 import MainLayout from "./layouts/MainLayouts";
 import Trans_Port from "./pages/Trans_Port";
@@ -18,7 +18,7 @@ function App() {
 
   const theme = useMemo(
     () => (isDarkMode ? darkTheme : lightTheme),
-    [isDarkMode]
+    [isDarkMode],
   );
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+
 import {
   CheckCircle,
   AlertTriangle,
@@ -10,7 +11,7 @@ import {
   Car,
 } from "lucide-react";
 
-// helper icons
+// Vehicle icon helper
 const getVehicleIcon = (type) => {
   switch (type) {
     case "bus":
@@ -30,15 +31,6 @@ const getVehicleIcon = (type) => {
 export default function TransportStatus() {
   const transportData = useSelector((state) => state.transport.data);
 
-  const filteredData = transportData.map((item) => ({
-    id: item.id,
-    name: item.vehicle,
-    status: item.status,
-    occupancy: item.occupancy,
-    delay: item.delay,
-    icon: item.icon,
-  }));
-
   const statusStyles = {
     "On Time": {
       bg: "bg-green-100",
@@ -50,58 +42,67 @@ export default function TransportStatus() {
       text: "text-yellow-700",
       icon: AlertTriangle,
     },
-    Maintenance: { bg: "bg-red-100", text: "text-red-700", icon: Wrench },
+    Maintenance: {
+      bg: "bg-red-100",
+      text: "text-red-700",
+      icon: Wrench,
+    },
   };
 
   return (
-    <div className="rounded-xl p-4 border border-gray-300">
+    <div className="h-[405px] flex flex-col rounded-xl border border-gray-300 p-4">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4 flex items-center justify-between shrink-0">
         <div>
           <h3 className="text-base font-semibold">Transport</h3>
           <p className="text-xs text-gray-500">Live status</p>
         </div>
 
-        <div className="flex items-center gap-2 px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-medium">
-          <Link to="/transport">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            GO LIVE
-          </Link>
-        </div>
+        <Link
+          to="/transport"
+          className="flex items-center gap-2 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700"
+        >
+          <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+          GO LIVE
+        </Link>
       </div>
 
-      {/* List */}
-      <div className="space-y-2">
-        {filteredData.map((item) => {
-          const style = statusStyles[item.status];
-          const StatusIcon = style?.icon;
+      {/* Scrollable area */}
+      <div className="flex-1 overflow-y-auto pr-2 transport-native-scroll">
+        <div className="space-y-2">
+          {transportData.map((item) => {
+            const style = statusStyles[item.status];
+            const StatusIcon = style?.icon;
 
-          return (
-            <div
-              key={item.id}
-              className="flex items-center justify-between gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition"
-            >
-              {/* Name */}
-              <div className="flex items-center gap-2">
-                <span className="p-1 rounded-sm border border-green-300 text-green-600">
-                  {getVehicleIcon(item.icon)}
-                </span>
-                <p className="text-sm font-medium">{item.name}</p>
-              </div>
-
-              {/* Status */}
+            return (
               <div
-                className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs ${style?.bg} ${style?.text}`}
+                key={item.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 p-3 transition hover:bg-gray-50"
               >
-                {StatusIcon && <StatusIcon className="w-3 h-3" />}
-                {item.status}
-              </div>
+                {/* Vehicle */}
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="rounded-sm border border-green-300 p-1 text-green-600">
+                    {getVehicleIcon(item.icon)}
+                  </span>
+                  <p className="truncate text-sm font-medium">{item.vehicle}</p>
+                </div>
 
-              {/* Occupancy */}
-              <span className="text-xs text-gray-500">{item.occupancy}</span>
-            </div>
-          );
-        })}
+                {/* Status */}
+                <div
+                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs ${style?.bg} ${style?.text}`}
+                >
+                  {StatusIcon && <StatusIcon className="h-3 w-3" />}
+                  {item.status}
+                </div>
+
+                {/* Occupancy */}
+                <span className="whitespace-nowrap text-xs text-gray-500">
+                  {item.occupancy}
+                </span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

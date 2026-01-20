@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+/* Chrome, Edge, Safari */
+.transport-native-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transport-native-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transport-native-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.transport-native-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.55);
+}
+
+/* Firefox */
+.transport-native-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}

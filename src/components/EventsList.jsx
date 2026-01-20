@@ -12,7 +12,7 @@ export function EventsList() {
   };
 
   return (
-    <div className="rounded-xl p-4 border border-gray-200 shadow-lg hover:shadow-xl transition-all">
+    <div className=" h-[405px] rounded-xl p-4 border border-gray-200 shadow-lg hover:shadow-xl transition-all">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">

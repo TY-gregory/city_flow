@@ -4,10 +4,16 @@ import WeatherCard from "../components/WeatherCard";
 import TraffiChart from "../components/TrafficChart";
 import DataCardGrid from "../components/DataCardGrid";
 import TransportStatus from "../components/TransPortMini";
-import TrafficMap from "../components/TrafficMap";
+
 import { EventsList } from "../components/EventsList";
+import { citiesData } from "../mock/server";
+import { useSelector } from "react-redux";
 
 export default function Dash_Board() {
+  const cityKey = useSelector((state) => state.events.city);
+
+  const city = citiesData[cityKey];
+
   return (
     <Box sx={{ flexGrow: 1 }}>
       <Grid container spacing={2}>
@@ -18,21 +24,18 @@ export default function Dash_Board() {
 
         {/* SOTTO: CHART + WEATHER */}
         <Grid size={{ xs: 12, md: 4 }}>
-          <TraffiChart />
+          <TransportStatus />
         </Grid>
 
         <Grid size={{ xs: 12, md: 8 }}>
           <WeatherCard />
         </Grid>
 
-        <Grid size={{ xs: 12, md: 9 }}>
-          <TrafficMap />
-        </Grid>
-        <Grid size={{ xs: 12, md: 3 }}>
-          <TransportStatus />
+        <Grid size={{ xs: 12, md: 7 }}>
+          <EventsList />
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
-          <EventsList />
+          <TraffiChart />
         </Grid>
       </Grid>
     </Box>
