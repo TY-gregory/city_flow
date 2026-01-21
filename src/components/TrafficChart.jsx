@@ -36,7 +36,7 @@ export default function TrafficChart() {
   // Configurazione del grafico
   const title = "Traffic Flow";
   const dataKey = "traffic";
-  const color = "cyan";
+  const color = "red";
   const unit = "vehicles";
 
   return (

@@ -264,7 +264,7 @@ export const citiesData = {
       {
         id: 1,
         image:
-          "https://www.romatoday.it/~media/horizontal-hi/60384167646259/concerto-circo-massimo.jpg",
+          "https://rockinroma.com/wp-content/uploads/2025/04/circo-massimo_01.jpg",
         title: "Open Air Concert",
         location: "Circo Massimo",
         time: [
@@ -279,7 +279,7 @@ export const citiesData = {
       {
         id: 2,
         image:
-          "https://www.stadiotour.it/wp-content/uploads/2023/01/stadio-olimpico-roma.jpg",
+          "https://media.asroma.com/prod/images/landscape_medium_fill/5060125b3c22-stadio-olimpico-roma.jpg",
         title: "Serie A Match",
         location: "Stadio Olimpico",
         time: [
@@ -294,7 +294,7 @@ export const citiesData = {
       {
         id: 3,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/7/7e/Teatro_dell%27Opera_di_Roma.jpg",
+          "https://operaroma.b-cdn.net/wp-content/uploads/2022/10/La-Sala-del-Teatro-Costanzi_ph-Yasuko-Kageyama-Opera-di-Roma_0466-WEB-1024x658.jpg",
         title: "Ballet Performance",
         location: "Teatro dell'Opera",
         time: [
@@ -309,7 +309,7 @@ export const citiesData = {
       {
         id: 4,
         image:
-          "https://www.eurspa.it/sites/default/files/styles/gallery_big/public/2022-09/la-nuvola-roma.jpg",
+          "https://www.vistanet.it/roma/wp-content/uploads/sites/4/2023/04/nuvola-di-fuksas-1.jpg",
         title: "Digital Future Expo",
         location: "La Nuvola EUR",
         time: [
@@ -438,9 +438,9 @@ export const citiesData = {
         { time: "00:00", traffic: 1000, weather: 17, transport: 70 },
         { time: "04:00", traffic: 300, weather: 16, transport: 40 },
         { time: "08:00", traffic: 8700, weather: 18, transport: 110 },
-        { time: "12:00", traffic: 2500, weather: 23, transport: 90 },
+        { time: "12:00", traffic: 500, weather: 23, transport: 90 },
         { time: "16:00", traffic: 3500, weather: 22, transport: 130 },
-        { time: "20:00", traffic: 9200, weather: 20, transport: 100 },
+        { time: "20:00", traffic: 6200, weather: 20, transport: 100 },
         { time: "23:59", traffic: 1400, weather: 18, transport: 60 },
       ],
     },
@@ -449,7 +449,7 @@ export const citiesData = {
       {
         id: 1,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/a/af/Paris_Night_View.jpg",
+          "https://t3.ftcdn.net/jpg/12/93/66/50/360_F_1293665069_re2rYMhqjTXphM0X7nLHfxSt2kGU2abD.jpg",
         title: "Jazz Night",
         location: "Le Duc des Lombards",
         time: [
@@ -464,7 +464,7 @@ export const citiesData = {
       {
         id: 2,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/5/50/Stade_de_France.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Stade_de_France_1000_04.jpg/1280px-Stade_de_France_1000_04.jpg",
         title: "Football Match",
         location: "Stade de France",
         time: [{ start: "18:00", end: "20:00" }],
@@ -476,7 +476,7 @@ export const citiesData = {
       {
         id: 3,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/4/44/Opera_Garnier_Paris.jpg",
+          "https://res.cloudinary.com/opera-national-de-paris/image/upload/c_crop%2Ch_1407%2Cw_2500%2Cx_0%2Cy_258/h_900%2Cw_1600/f_auto/v1/user_photos/kwwaxwivvmwblom2hdia?_a=E",
         title: "Ballet Evening",
         location: "Palais Garnier",
         time: [{ start: "19:00", end: "21:30" }],
@@ -488,7 +488,7 @@ export const citiesData = {
       {
         id: 4,
         image:
-          "https://www.parisinfo.com/var/otcp/sites/images/media/1.-photos/05.-illustrations/paris-la-nuit.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/d0/P1050976_Paris_XV_pte_de_Versailles_entr%C3%A9e_parc_des_expositions_esplanade_du_9.11.1989_rwk.JPG",
         title: "Tech Summit",
         location: "Paris Expo Porte de Versailles",
         time: [
@@ -615,10 +615,10 @@ export const citiesData = {
       chartData: [
         { time: "00:00", traffic: 900, weather: 14, transport: 60 },
         { time: "04:00", traffic: 200, weather: 13, transport: 30 },
-        { time: "08:00", traffic: 7500, weather: 15, transport: 100 },
+        { time: "08:00", traffic: 9500, weather: 15, transport: 100 },
         { time: "12:00", traffic: 2200, weather: 18, transport: 80 },
         { time: "16:00", traffic: 3300, weather: 17, transport: 120 },
-        { time: "20:00", traffic: 8800, weather: 16, transport: 90 },
+        { time: "20:00", traffic: 800, weather: 16, transport: 90 },
         { time: "23:59", traffic: 1200, weather: 15, transport: 50 },
       ],
     },
@@ -627,7 +627,7 @@ export const citiesData = {
       {
         id: 1,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/f/f0/Berlin_Festival.jpg",
+          "https://www.technoairlines.com/wp-content/uploads/2022/01/inside-berghain-2024-en-ta-2.webp",
         title: "Electronic Music Night",
         location: "Berghain",
         time: [{ start: "22:00", end: "04:00" }],
@@ -639,7 +639,7 @@ export const citiesData = {
       {
         id: 2,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/5/50/Olympiastadion_Berlin.jpg",
+          "https://wallpaperswide.com/download/olympiastadion_berlin-wallpaper-3840x2160.jpg",
         title: "Football Game",
         location: "Olympiastadion Berlin",
         time: [{ start: "18:00", end: "20:30" }],
@@ -651,7 +651,7 @@ export const citiesData = {
       {
         id: 3,
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/8/82/Berlin_State_Opera.jpg",
+          "https://www.visitberlin.de/system/files/styles/visitberlin_hero_visitberlin_desktop_2x/private/image/Komische_Oper_CSW3183_c_visitBerlin_Foto_Wolfgang_Scholvien_DL_PPT_2.jpg.webp?itok=xHPkj3_a",
         title: "Opera Night",
         location: "Staatsoper Unter den Linden",
         time: [{ start: "19:00", end: "21:30" }],
@@ -663,7 +663,7 @@ export const citiesData = {
       {
         id: 4,
         image:
-          "https://www.visitberlin.de/sites/default/files/styles/gallery_big/public/2022-07/messe_berlin_0.jpg",
+          "https://www.messe-berlin.de/_next/image?url=%2Fapi%2Fimage-without-cache-control%3Furl%3Dhttps%253A%252F%252Fmesse-berlinprod-media.e-spirit.cloud%252Fe2026709-d681-4621-89e6-fa8d2bfbdbca%252Fmesse-berlin%252Fmedien%252Fbilder%252Finhalt_presse%252Fpressemitteilungen%252F2025%252Ffoto_sccon2024_xxxldesk43.jpg&w=3840&q=75",
         title: "Startup Expo",
         location: "Messe Berlin",
         time: [

@@ -14,7 +14,7 @@ const EventCard = ({ event, className }) => {
         "aspect-4/5 md:aspect-3/4",
         "transition-all duration-500 ease-out",
         "hover:scale-[1.02] hover:shadow-event",
-        className
+        className,
       )}
     >
       {/* Background */}
@@ -24,7 +24,7 @@ const EventCard = ({ event, className }) => {
       />
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-overlay opacity-80" />
+      <div className="absolute inset-0 bg-black opacity-25" />
 
       {/* Content */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 text-cyan-500">

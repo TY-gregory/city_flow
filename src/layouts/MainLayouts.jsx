@@ -1,71 +1,85 @@
-// Importiamo Outlet per rendere le pagine figlie di react-router
+// Importa il "segnaposto" per le rotte figlie (dove appariranno le tue pagine)
 import { Outlet } from "react-router-dom";
-
-// Import MUI per gestire media query responsive
+// Importa gli hook di MUI per accedere ai breakpoint del tema e alla responsività
 import { useTheme, useMediaQuery } from "@mui/material";
-
-// Componenti custom
+// Importa il componente per la ricerca della città (nella barra in alto)
 import CitySearch from "../components/SearchCity";
+// Importa la barra laterale di navigazione
 import Sidebar from "../components/SideBar";
+// Importa il footer che abbiamo creato insieme
+import Footer from "../components/Footer";
 
-// Larghezza del drawer desktop
+// Definisce la larghezza fissa della Sidebar (espressa in pixel)
 const drawerWidth = 240;
 
 export default function MainLayout({ isDarkMode, toggleTheme }) {
-  // Recuperiamo il tema per usare le breakpoint MUI
+  // Inizializza l'accesso alle variabili del tema MUI (colori, spaziature, ecc.)
   const theme = useTheme();
-
-  // Booleano per capire se siamo su desktop (schermo >= 'sm')
+  // Rileva se lo schermo è "Desktop" (larghezza superiore a 600px di default per MUI)
   const isDesktop = useMediaQuery(theme.breakpoints.up("sm"));
 
   return (
-    // Wrapper principale: flex per sidebar + contenuto
+    // Contenitore Esterno: usa flex per mettere Sidebar e Main uno accanto all'altro
     <div style={{ display: "flex", minHeight: "100vh" }}>
-      {/* Sidebar: drawer responsive */}
+      {/* Visualizza la Sidebar passandogli larghezza e stato del tema */}
       <Sidebar
         drawerWidth={drawerWidth}
         isDarkMode={isDarkMode}
         toggleTheme={toggleTheme}
       />
 
-      {/* AppBar trasparente */}
+      {/* Barra superiore (Header) */}
       <header
         style={{
-          position: "fixed", // sempre in alto
+          position: "fixed", // Resta fissa in alto mentre si scende nella pagina
           top: 0,
-          left: isDesktop ? drawerWidth : 0, // spostato solo se desktop
+          // Se è desktop, si sposta a destra per non coprire la sidebar, altrimenti occupa tutto il bordo
+          left: isDesktop ? drawerWidth : 0,
           right: 0,
-          height: "64px", // altezza standard AppBar
-          display: "flex",
+          height: "64px", // Altezza standard per le AppBar
+          display: "flex", // Allinea gli elementi interni (SearchCity) al centro
           alignItems: "center",
-          padding: "0 24px", // padding orizzontale
-          background: "transparent", // trasparente con effetto glass
-          backdropFilter: "blur(10px)",
+          padding: "0 24px", // Spazio interno ai lati
+          background: "transparent", // Sfondo trasparente
+          backdropFilter: "blur(10px)", // Effetto vetro sfocato (Glassmorphism)
           color: "#fff",
-          zIndex: 1000, // sopra tutto
+          zIndex: 1000, // Assicura che l'header sia sempre sopra il contenuto
         }}
       >
-        {/* Contenuto dell'AppBar */}
+        {/* Contenitore interno dell'header per la ricerca */}
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <CitySearch />
         </div>
       </header>
 
-      {/* Contenuto principale */}
+      {/* Area Contenuto Principale (Main) */}
       <main
         style={{
-          flexGrow: 1, // occupa tutto lo spazio disponibile
-          marginLeft: isDesktop ? `${drawerWidth}px` : 0, // margine solo desktop
-          paddingTop: "64px", // spazio per l'AppBar
+          flexGrow: 1, // Dice al main di occupare tutto lo spazio rimanente a destra
+          // Crea lo spazio a sinistra per la sidebar (solo se siamo su desktop)
+          marginLeft: isDesktop ? `${drawerWidth}px` : 0,
+          paddingTop: "64px", // Evita che il contenuto finisca SOTTO l'header fisso
+          // Cambia colore di sfondo in base alla Dark Mode
           backgroundColor: isDarkMode ? "#121212" : "#f5f5f5",
           color: isDarkMode ? "#fff" : "#000",
-          minHeight: "100vh",
+          display: "flex", // Trasforma il main in un contenitore Flex...
+          flexDirection: "column", // ...che dispone gli elementi in verticale (Content + Footer)
+          minHeight: "100vh", // Garantisce che il main sia alto almeno quanto lo schermo
         }}
       >
-        {/* Wrapper interno per padding */}
-        <div style={{ padding: "24px" }}>
-          <Outlet /> {/* Qui vengono renderizzate le pagine figlie */}
+        {/* Contenitore della Pagina (Outlet) */}
+        <div
+          style={{
+            padding: "24px", // Spazio tra il bordo e il contenuto della pagina
+            flexGrow: 1, // IMPORTANTE: Si allunga per spingere il Footer verso il basso
+          }}
+        >
+          {/* Qui React Router inietterà Dash_Board, Trans_Port, ecc. */}
+          <Outlet />
         </div>
+
+        {/* Footer: posizionato alla fine del flusso verticale (dopo il flexGrow dell'Outlet) */}
+        <Footer />
       </main>
     </div>
   );
